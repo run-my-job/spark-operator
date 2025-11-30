@@ -1,23 +1,13 @@
 name: Integration Test
 
-on:
-  pull_request:
-    branches:
-      - master
-      - release-*
-
-  push:
-    branches:
-      - master
-      - release-*
-
+on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
   cancel-in-progress: true
 
 jobs:
   code-check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -74,7 +64,7 @@ jobs:
           make go-lint
 
   build-api-docs:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -96,7 +86,7 @@ jobs:
           fi
 
   build-spark-operator:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -115,7 +105,7 @@ jobs:
         run: make build-operator
 
   build-helm-chart:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Determine branch name
         id: get_branch
@@ -199,7 +189,7 @@ jobs:
           ct install --target-branch ${{ steps.get_branch.outputs.BRANCH }}
 
   e2e-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         k8s_version:

@@ -6,7 +6,7 @@ on:
 
 jobs:
   stale:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       issues: write
@@ -21,7 +21,8 @@ jobs:
           operations-per-run: 200
           stale-issue-message: >
             This issue has been automatically marked as stale because it has not had
-            recent activity. It will be closed if no further activity occurs. Thank you
+            recent activity. It will be closed if no further activity occurs. Thank
+            you
             for your contributions.
           close-issue-message: >
             This issue has been automatically closed because it has not had recent
@@ -29,11 +30,14 @@ jobs:
           stale-issue-label: lifecycle/stale
           exempt-issue-labels: lifecycle/frozen
           stale-pr-message: >
-            This pull request has been automatically marked as stale because it has not had
-            recent activity. It will be closed if no further activity occurs. Thank you
+            This pull request has been automatically marked as stale because it has
+            not had
+            recent activity. It will be closed if no further activity occurs. Thank
+            you
             for your contributions.
           close-pr-message: >
-            This pull request has been automatically closed because it has not had recent
+            This pull request has been automatically closed because it has not had
+            recent
             activity. Please comment "/reopen" to reopen it.
           stale-pr-label: lifecycle/stale
           exempt-pr-labels: lifecycle/frozen

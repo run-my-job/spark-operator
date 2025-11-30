@@ -1,12 +1,12 @@
 name: Trivy image scanning
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   schedule:
     - cron: '0 0 * * 1' # Every Monday at 00:00
 
 jobs:
   image-scanning:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

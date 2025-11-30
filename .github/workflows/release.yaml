@@ -1,12 +1,6 @@
 name: Release
 
-on:
-  push:
-    branches:
-      - release-*
-    paths:
-      - VERSION
-
+on: push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -18,7 +12,7 @@ env:
 
 jobs:
   check-release:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout source code
@@ -69,7 +63,7 @@ jobs:
     needs:
       - check-release
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       fail-fast: false
@@ -119,7 +113,9 @@ jobs:
         with:
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,name=${{ env.IMAGE_REGISTRY }}/${{ env.IMAGE_REPOSITORY }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE_REGISTRY }}/${{ 
+            env.IMAGE_REPOSITORY 
+            }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -139,7 +135,7 @@ jobs:
     needs:
       - build_images
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout source code
@@ -189,7 +185,7 @@ jobs:
     needs:
       - release_images
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout source code
@@ -219,7 +215,7 @@ jobs:
     permissions:
       contents: write
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout
